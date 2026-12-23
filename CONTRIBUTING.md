@@ -1,4 +1,4 @@
-# Working on VelaDesk
+# Working on ccdesk
 
 Use macOS 13+ and Swift 6. Run `swift test` and `bash Scripts/package-app.sh` from the project root. Inspect the resulting bundle with `codesign --verify --strict "dist/Computer Use.app"`.
 

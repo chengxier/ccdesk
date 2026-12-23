@@ -1,4 +1,4 @@
-# VelaDesk · Operator guide
+# ccdesk · Operator guide
 
 Run all commands from the repository root. The app bundle is named Computer Use.app.
 

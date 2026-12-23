@@ -1,34 +1,50 @@
-[![VelaDesk · macOS Computer Use](docs/media/hero.gif)](docs/media/demo.mp4)
+[![ccdesk · You keep typing. Your agent keeps moving.](docs/media/cover-en.gif)](docs/media/demo.mp4)
 
-[简体中文](README.zh-CN.md) · [Full demo](docs/media/demo.mp4) · [Hands-on lab](docs/lab.md) · [Tool reference](docs/guide.md) · [Benchmarks](docs/benchmarks/README.md)
+**[▶ Watch 15 seconds](docs/media/demo.mp4)**　 ·　 [Run the lab](docs/lab.md)　 ·　 [Get started](#try-it-locally)　 ·　 [Tools](docs/guide.md) · [Benchmarks](docs/benchmarks/README.md)　 ·　 [简体中文](README.zh-CN.md)
 
-# What if your agent only needed one window?
+# Two cursors. One Mac.
 
-> **Maintainer assessment · December 23, 2026**
->
-> On macOS, we think VelaDesk rivals **ChatGPT’s Computer Use** for switching windows, working in the background and handing control back to you. On balance, we rate it ahead of most vendors’ offerings for usability, speed and targeting precision.
->
-> We haven’t tested those products head to head under identical conditions. Our [published measurements](docs/benchmarks/README.md) compare two VelaDesk versions only.
+One cursor blinks at the end of your sentence. The other is halfway to the **Next** button.
 
-You are halfway through a paragraph. In another window, an agent checks a form, presses a button and reads back the result. Your insertion point stays where you left it. You finish the sentence.
+You finish the paragraph while your agent fills in a form and reads back the result. Return to the conversation and the live preview shows exactly where it got to. Spot a choice you want to make yourself? Click the front card to open that window.
 
-**VelaDesk** connects MCP clients to individual windows on your Mac. Live previews show where the agent is working. A virtual pointer shows what it is doing. Click the front card when you want to take over.
+**ccdesk lets you and your agent share a Mac.** It connects Hermes, Claude Code and Antigravity over a local MCP server. In apps that accept background input, the agent gets a virtual pointer and your mouse stays where you left it.
 
-## Watch the handoff
+## How would you know if it clicked the wrong window?
+
+> “Check A. Click once in B. Go back and make sure A hasn’t changed.”
+
+Two windows, same title, identical buttons. A already shows **2**. B shows **0**. One stray click turns that 2 into a 3. Watch the last step.
+
+![Seven-step replay with A holding at 2 while B moves from 0 to 1](docs/media/trace.gif)
+
+**One call. Seven steps. 321.1 milliseconds.** B ticks up to 1. The agent returns to A and reads 2 again. The number that stayed put matters just as much as the one that moved.
+
+This animation reconstructs [one local tool run](docs/benchmarks/scenarios.json) at one step per second. The timing covers tool execution alone. The benchmarks below start the clock at client launch.
+
+## When do you get the window back?
+
+**When you switch away.** Move to your editor and the preview disappears. Return to the conversation and it comes back. Pin it for the current session if you want to keep watching.
+
+**When you step in.** Click a rear card to change the preview. Click the front card to open that desktop window. Press **Stop** to interrupt the session.
+
+**When the target is unclear.** Give ccdesk a title that matches five windows and it stops for an exact ID. If the first check fails, the first click never leaves the app.
+
+## Four gestures in action
 
 | 01　Follow the virtual pointer | 02　Move the stack |
 | :--- | :--- |
 | ![A increments before teal B moves forward](docs/media/switch.gif) | ![The stack moves out and back](docs/media/drag.gif) |
-| Watch A go from 0 to 1. Click a rear card to switch targets or the front card to open that window. | Drag the entire stack. Release to dock at the nearest corner, or hold Option for free placement. |
+| Watch A go from 0 to 1. The teal card slides in front once the count changes. | Drag the entire stack. Release to dock at the nearest corner, or hold Option for free placement. |
 | **03　Inspect the details** | **04　Cross from desktop to web** |
 | ![Enlarge and restore from the menu](docs/media/zoom.gif) | ![AppKit to WebKit and back](docs/media/web.gif) |
-| Enlarge the preview from its menu. By default the panel hides when you leave the calling client. | The pointer crosses from a dark AppKit window to a WebKit page and returns to draw a line. Recorded on 0.5.0. |
+| Enlarge the preview from its menu. The source window keeps its size. | The pointer crosses from a dark AppKit window to a WebKit page and returns to draw a line. Recorded on 0.5.0. |
 
-[0.6.0 full recording](docs/media/demo.mp4) · [0.5.0 cross-app recording](docs/media/web-050.mp4) · [Full loop](docs/media/veladesk.gif)
+[0.6.0 full recording](docs/media/demo.mp4) · [0.5.0 cross-app recording](docs/media/web-050.mp4) · [Full loop](docs/media/ccdesk.gif)
 
 **[Offline screening room](docs/watch.html)**　Download the repository and open `docs/watch.html` for six chapters with bilingual notes and playback controls. No installation or desktop permissions needed. The hero composites recorded windows onto a custom background. The four clips are crops from the original recordings.
 
-## Five identical titles. Only one counter should move.
+## Five windows. One intended click.
 
 Five overlapping windows share a title. Every button reads `Count +1`. Verify that A starts at zero and increment it once. Inspect all five counters independently to catch a stray click.
 
@@ -49,6 +65,16 @@ Timing starts at CLI launch and includes model response and tool discovery. Each
 Try the same task on your Mac. Record the time to the first visible change and the final counter in each window.
 
 [Method](docs/benchmarks/README.md) · [Per-run measurements](docs/benchmarks/0.6.0.json) · [Desktop and web checks](docs/benchmarks/scenarios.json)
+
+### Why put several steps in one call?
+
+A single click can take several model turns. Find the window, inspect the controls, choose a target, then check the result. When the steps are known, the agent hands the whole sequence to the Mac. ccdesk checks each condition locally and stops when the screen no longer matches the plan.
+
+> **Maintainer assessment · December 23, 2026**
+>
+> On macOS, we think ccdesk rivals **ChatGPT’s Computer Use** for switching windows, working in the background and handing control back to you. On balance, we rate it ahead of most vendors’ offerings for usability, speed and targeting precision.
+>
+> We haven’t tested those products head to head under identical conditions. Our [published measurements](docs/benchmarks/README.md) compare two ccdesk versions only.
 
 ## Try it locally
 

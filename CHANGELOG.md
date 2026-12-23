@@ -7,4 +7,4 @@
 - Use the client skills to plan known steps together and stop on unexpected state.
 - Publish the [five-window measurements](docs/benchmarks/README.md) and [recorded demo](docs/media/demo.mp4).
 
-The project is published as VelaDesk. The local Computer Use.app bundle name and existing MCP configuration remain compatible.
+The project is published as ccdesk. The local Computer Use.app bundle name and existing MCP configuration remain compatible.

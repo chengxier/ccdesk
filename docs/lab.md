@@ -24,7 +24,7 @@ After cloning, open `docs/watch.html` in a local browser. Keep the adjacent medi
 Build the app and pair a client as described on the homepage. Use a test desktop and quit any existing Window Bench instance. From the repository root, build the fixture and launch five windows.
 
 ```sh
-out="$(mktemp -d /tmp/veladesk.XXXXXX)"
+out="$(mktemp -d /tmp/ccdesk.XXXXXX)"
 bash Acceptance/WindowBench/build.sh "$out" --demo
 open -g "$out/Window Bench.app" --args "$out" --five
 ```
