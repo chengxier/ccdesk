@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VelaDesk · Screening room</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 75% 0,#29275b,transparent 62%),#080d1a;color:#f5f8ff;min-height:100vh;margin:0;font:16px/1.55 system-ui}main{width:min(1180px,94%);margin:auto;padding:4vh 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}strong{font-size:24px;letter-spacing:-1px}b,small,a{color:#86fbe1}small{font:13px monospace;letter-spacing:2px}h1{margin:24px 0 16px;font-size:clamp(26px,4vw,48px);letter-spacing:-.04em}section{display:grid;grid-template-columns:1.75fr 1fr;gap:22px}video{width:100%;border-radius:18px;aspect-ratio:1.28;background:#1a1a1c;align-self:start}button{cursor:pointer;background:#141d33;border:1px solid #38405c;border-radius:13px;color:inherit;font:inherit;text-align:left;padding:10px 15px}nav{display:flex;flex-direction:column;gap:9px}nav button{flex:1}button:hover,button[aria-pressed=true]{background:#21354b;border-color:#74efd4}button span{color:#8df5dd;font:14px monospace;margin-right:12px}em{font-style:normal;color:#b5c5e1;display:block;margin-top:3px;font-size:14px}footer{color:#a9bada;margin-top:20px;font-size:14px}a{text-decoration-thickness:1px;text-underline-offset:4px}@media(max-width:760px){section{grid-template-columns:1fr}video{max-height:50vh;position:sticky;top:0}small{display:none}}
+</style>
+<main><header><strong><b>◢</b> VelaDesk</strong><small>WINDOW BENCH &nbsp; / &nbsp; macOS</small><button id="lang">English</button></header>
+<h1 id="heading"></h1><section><video id="film" controls playsinline muted preload="auto" aria-label="VelaDesk · Window Bench"></video><nav id="chapters"></nav></section>
+<footer><div id="credit"></div><a id="source" href="benchmarks/scenarios.json"></a></footer></main>
+<script>
+const clips=[
+[0,0,'点击与切窗','Click and switch','看 A 的计数，再看青色 B 窗口移到最前。','Watch the counter in A, then the teal B card move forward.'],
+[0,2.9,'拖动画中画','Move the preview','拖动整组卡片，再移回原处。','Follow the stack out and back.'],
+[0,5.9,'放大与还原','Inspect a detail','通过菜单放大，留意缩放前后的窗口位置。','The menu enlarges the target and restores its size.'],
+[0,8.95,'五窗切换','Cycle five windows','依次观察前排颜色和窗口编号。','Follow the color and letter of the front window.'],
+[1,0,'原生窗口与网页','Native to web','切到 WebKit 网页，再回到 AppKit 画布。','Switch to WebKit and return to the AppKit canvas.'],
+[1,4.1,'在画布上拖线','Drag on the canvas','注意画布中的轨迹，随后移动的是整个预览。','Watch the line appear before the preview moves.']
+];
+const $=id=>document.getElementById(id),v=$('film'),nav=$('chapters');
+let en=navigator.language.slice(0,2)!=='zh',reel=-1;
+function refresh(){
+ let active=clips.findLastIndex(c=>c[0]===reel&&c[1]<=v.currentTime+.04);
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+ $('credit').textContent=(reel?'v0.5.0':'v0.6.0')+(en?'  ·  Original silent recording  ·  Local playback':'  ·  原速无声实录  ·  本地播放');
+}
+function jump(i,play=true){
+ const [r,start]=clips[i];
+ if(r!==reel){reel=r;v.src=r?'media/web-050.mp4':'media/demo.mp4'}
+ v.currentTime=start;
+ if(play)v.play().catch(()=>{});
+ refresh()
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('lang').textContent=en?'简体中文':'English';
+ $('heading').textContent=en?'One desktop. Five windows.':'同一张桌面，五扇窗口。';
+ $('source').textContent=en?'Inspect test receipts ↗':'查看实测记录 ↗';
+ nav.replaceChildren(...clips.map(([r,s,zh,title,detail,info],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span>0'+(i+1)+'</span>'+(en?title:zh)+'<em>'+(en?info:detail)+'</em>';
+ b.onclick=()=>jump(i);return b
+ }));refresh()
+}
+$('lang').onclick=()=>{en=!en;render()};v.ontimeupdate=refresh;render();jump(0,false)
+</script></html>

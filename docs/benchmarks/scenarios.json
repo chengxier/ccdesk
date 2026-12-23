@@ -1,0 +1,172 @@
+{
+  "build": 17,
+  "tabs": {
+    "foreground": {
+      "checks": [
+        "isolated hidden session",
+        "protected value omitted",
+        "single click",
+        "duplicate reference rejected",
+        "unicode and input event",
+        "protected field, disabled button, desktop input, desktop target and widget blocked",
+        "virtual pointer",
+        "scroll",
+        "new tab with generation",
+        "old tab and stale generation rejected",
+        "open C",
+        "open D",
+        "open E",
+        "five previews, sixth refused",
+        "A preserved after switching",
+        "click after switch",
+        "inactive tab closed",
+        "select label and DOM change",
+        "unchanged selection is idempotent",
+        "reject Locked",
+        "reject Same",
+        "reject Missing",
+        "checkbox check 1",
+        "checkbox check 1",
+        "checkbox uncheck 2",
+        "radio selection",
+        "ARIA disabled and radio reset refused",
+        "contenteditable literal markup",
+        "shadow hover",
+        "shadow click",
+        "nested scrolling",
+        "navigate and local scheme protection",
+        "history back",
+        "history forward",
+        "reload",
+        "release",
+        "no orphan PiP"
+      ],
+      "calls": 60,
+      "front_changes": 0,
+      "pointer_changes": 0
+    },
+    "background": {
+      "checks": [
+        "isolated hidden session",
+        "protected value omitted",
+        "single click",
+        "duplicate reference rejected",
+        "unicode and input event",
+        "protected field, disabled button, desktop input, desktop target and widget blocked",
+        "hidden-a-pip hidden with client in background",
+        "virtual pointer",
+        "scroll",
+        "new tab with generation",
+        "old tab and stale generation rejected",
+        "hidden-b-pip hidden with client in background",
+        "open C",
+        "open D",
+        "open E",
+        "five previews, sixth refused",
+        "hidden-five-pip hidden with client in background",
+        "A preserved after switching",
+        "click after switch",
+        "hidden-five-return hidden with client in background",
+        "inactive tab closed",
+        "select label and DOM change",
+        "unchanged selection is idempotent",
+        "reject Locked",
+        "reject Same",
+        "reject Missing",
+        "checkbox check 1",
+        "checkbox check 1",
+        "checkbox uncheck 2",
+        "radio selection",
+        "ARIA disabled and radio reset refused",
+        "contenteditable literal markup",
+        "shadow hover",
+        "shadow click",
+        "nested scrolling",
+        "navigate and local scheme protection",
+        "history back",
+        "history forward",
+        "reload",
+        "release",
+        "no orphan PiP"
+      ],
+      "calls": 60,
+      "front_changes": 0,
+      "pointer_changes": 0
+    }
+  },
+  "desktop": [
+    {
+      "task": "ambiguous-window",
+      "ms": 27.1,
+      "response": {
+        "text": "Found 5 exact visible window matches. No action taken. Use computer_list_windows filtered by app."
+      }
+    },
+    {
+      "task": "precondition",
+      "ms": 150.4,
+      "response": {
+        "ok": false,
+        "input_attempted": false,
+        "results": [],
+        "error": "Exact label not found. Stopped without retrying any input.",
+        "state": "closed",
+        "completed": 0
+      }
+    },
+    {
+      "task": "multi-window",
+      "ms": 321.1,
+      "response": {
+        "results": [
+          {
+            "verified": "Window A 2 / 0"
+          },
+          {
+            "window_id": "B"
+          },
+          {
+            "verified": "Window B 0 / 0"
+          },
+          {
+            "route": "window_ax_press",
+            "dispatch": "sent"
+          },
+          {
+            "verified": "Window B 1 / 0"
+          },
+          {
+            "window_id": "A"
+          },
+          {
+            "verified": "Window A 2 / 0"
+          }
+        ],
+        "state": "closed",
+        "completed": 7,
+        "ok": true
+      }
+    },
+    {
+      "task": "value-column",
+      "ms": 155.3,
+      "response": {
+        "results": [
+          {
+            "verified": "Window A 2 / 0"
+          },
+          {
+            "route": "window_ax_text",
+            "dispatch": "sent"
+          },
+          {
+            "verified": "Input A: Local test 文字"
+          }
+        ],
+        "state": "closed",
+        "ok": true,
+        "completed": 3
+      }
+    }
+  ]
+}

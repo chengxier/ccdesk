@@ -1,33 +1,48 @@
-# VelaDesk
+[![VelaDesk · macOS Computer Use](docs/media/hero.gif)](docs/media/demo.mp4)
 
-**Give your agent a window. Keep your desktop.**
+[简体中文](README.zh-CN.md) · [Full demo](docs/media/demo.mp4) · [Hands-on lab](docs/lab.md) · [Tool reference](docs/guide.md) · [Benchmarks](docs/benchmarks/README.md)
 
-[简体中文](README.zh-CN.md) · [Setup & tools](docs/guide.md) · [Benchmarks](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)
+# What if your agent only needed one window?
 
-You are writing a paragraph. An agent is checking a form in another window. You keep typing, the pointer stays where you left it, and the agent checks that the form changed. That small moment is the reason we built VelaDesk.
+You are halfway through a paragraph. In another window, an agent checks a form, presses a button and reads back the result. Your insertion point stays where you left it. You finish the sentence.
 
-VelaDesk is a local macOS app that connects MCP clients to individual windows. Our goal is to outperform the vast majority of computer-use projects on three things you can feel at your desk — how little they interrupt you, how quickly they act, and how reliably they hit the intended target.
+**VelaDesk** connects MCP clients to individual windows on your Mac. Live previews show where the agent is working. A virtual pointer shows what it is doing. Click the front card when you want to take over.
 
-![A live window stack, virtual pointer and manual handoff in Window Bench](docs/media/veladesk.gif)
+## Watch the handoff
 
-*Recorded with the macOS Window Bench fixture. [Full-speed video](docs/media/demo.mp4) · [Reproduce the demo](Acceptance/WindowBench/README.md)*
+| 01　Follow the virtual pointer | 02　Move the stack |
+| :--- | :--- |
+| ![A increments before teal B moves forward](docs/media/switch.gif) | ![The stack moves out and back](docs/media/drag.gif) |
+| Watch A go from 0 to 1. Click a rear card to switch targets or the front card to open that window. | Drag the entire stack. Release to dock at the nearest corner, or hold Option for free placement. |
+| **03　Inspect the details** | **04　Cross from desktop to web** |
+| ![Enlarge and restore from the menu](docs/media/zoom.gif) | ![AppKit to WebKit and back](docs/media/web.gif) |
+| Enlarge the preview from its menu. By default the panel hides when you leave the calling client. | The pointer crosses from a dark AppKit window to a WebKit page and returns to draw a line. Recorded on 0.5.0. |
 
-## What changes at your desk
+[0.6.0 full recording](docs/media/demo.mp4) · [0.5.0 cross-app recording](docs/media/web-050.mp4) · [Full loop](docs/media/veladesk.gif)
 
-- **Stay in flow.** Supported background actions target a window without moving the physical pointer. The preview follows the active client by default and hides when you switch away.
-- **See what happened.** Watch up to five windows with a virtual cursor. Click a rear card to switch previews. Click the front card to take over the target window.
-- **Spend fewer turns waiting.** Send up to 16 checks and actions together. The app resolves fresh accessibility elements and stops on ambiguous matches or failed checks.
+**[Offline screening room](docs/watch.html)**　Download the repository and open `docs/watch.html` for six chapters with bilingual notes and playback controls. No installation or desktop permissions needed. The hero composites recorded windows onto a custom background. The four clips are crops from the original recordings.
 
-## Five windows, one button
+## Five identical titles. Only one counter should move.
 
-Five overlapping windows had identical titles. Each contained the same button. Across six measured runs with Hermes and Claude Code, **only window A changed, exactly once, in 6/6 runs**. Five finished with one computer tool call.
+Five overlapping windows share a title. Every button reads `Count +1`. Verify that A starts at zero and increment it once. Inspect all five counters independently to catch a stray click.
 
-| Client | Time to first change · 0.5.0 | 0.6.0 | Reduction |
-| --- | ---: | ---: | ---: |
-| Hermes | 17.059 s | 9.598 s | 43.7% |
-| Claude Code | 23.979 s | 14.787 s | 38.3% |
+| Client | Task | Independent counters A through E |
+| :--- | :--- | :--- |
+| Hermes | Increment A once in each of three trials | **1 · 0 · 0 · 0 · 0** in all three |
+| Claude Code | Repeat the same three trials | **1 · 0 · 0 · 0 · 0** in all three |
+| Antigravity | Seven steps in one call, A → B → click → A | **0 · 1 · 0 · 0 · 0** |
 
-One baseline per client versus the median of three new runs, including model and client startup. The comparison covers two VelaDesk versions on one Mac. [Method, raw timings and Antigravity run](docs/benchmarks/README.md)
+Five of the first six trials took a single computer tool call. Antigravity ran a separate cross-window task and is excluded from the timing comparison.
+
+### How long until the first visible change?
+
+![Time to first change fell 43.7% in Hermes and 38.3% in Claude Code](docs/media/timing.svg)
+
+Timing starts at CLI launch and includes model response and tool discovery. Each client had one baseline run and three new trials on the same Mac. Median computer calls fell to one from four in Hermes and six in Claude Code. Model, network and application behavior affect the wait.
+
+Our goal is to outperform the vast majority of computer-use projects on experience, speed and precision. These measurements compare two VelaDesk builds. Try the same task on your machine.
+
+[Method](docs/benchmarks/README.md) · [Per-run measurements](docs/benchmarks/0.6.0.json) · [Desktop and web checks](docs/benchmarks/scenarios.json)
 
 ## Try it locally
 
@@ -44,32 +59,37 @@ open "dist/Computer Use.app"
 
 [Hermes](Integrations/hermes.md) · [Claude Code](Integrations/claude-code-cc-switch.md) · [Antigravity](Integrations/antigravity.md) · [DeepSeek Harness](Integrations/dsh.md)
 
-## One call, one verified change
+## Three steps in one call
 
-For a demo app exposing these exact accessibility labels, send this example to `computer_run`. Supply a fresh request ID for each task. Use a numeric `window_id` in place of `app` when several windows match.
+Start the fixture in the [hands-on lab](docs/lab.md). Suppose you have verified that window A is 42. Pass the following arguments to `computer_run`, substituting your actual window ID and a fresh request ID.
 
 ```json
 {
-  "request_id": "demo-01",
-  "app": "Demo",
+  "request_id": "count-a-001",
+  "window_id": 42,
   "steps": [
-    { "expect": "Ready" },
-    { "click": "Start" },
-    { "expect": "Running" }
+    { "expect": "Window A 0 / 0" },
+    { "click": "Count +1" },
+    { "expect": "Window A 1 / 0" }
   ]
 }
 ```
 
-The server listens on loopback. A paired client may forward screenshots or text to its model provider. Some apps require foreground interaction. Isolated WebKit tabs have their own session. [Permissions and limits](docs/guide.md#known-limitations) · [Security](SECURITY.md)
+If the initial check fails, no click is sent. If the final check fails, the click may already have landed. Inspect the target before retrying. A plan can contain up to 16 steps, including reads, text replacement and authorized window switches. For exploration, `computer_observe` returns both the image and accessibility elements.
 
-## Inside the project
+## Pick the right route
 
-| Path | Purpose |
-| --- | --- |
-| [Sources](Sources) | macOS app, window targeting, MCP server and benchmark executable |
-| [Integrations](Integrations) | Client configuration, skills and lifecycle hooks |
-| [Tests](Tests) | Unit and regression suites |
-| [Acceptance](Acceptance/WindowBench) | Reproducible native windows and web fixtures |
-| [Scripts](Scripts) | Packaging, probes and recordings |
+| Surface | Start with | What to watch |
+| :--- | :--- | :--- |
+| Buttons and forms | Exact labels in a known window | Each step resolves a fresh element. Ambiguity stops the plan. |
+| Canvas and custom controls | Screenshot pixels and `frame_id` | Refresh stale frames. Zoom keeps coordinates relative to the original. |
+| Isolated pages | Up to five WebKit tabs via `computer_browser` | Separate from Chrome and Edge logins. Closing the session clears temporary data. |
+| Human judgment | Click the front card or press Stop | Some apps require foreground access. Stopping cannot undo input. |
 
-[Contributing](CONTRIBUTING.md) · [Operator guide](docs/guide.md)
+**Hidden tab checks**　In two runs of 60 tool calls each, with the client in front and then in the background, we observed zero foreground changes and zero physical pointer changes. Checks included Unicode input, checkboxes, nested scrolling, open shadow roots, switching tabs and rejecting stale references.
+
+## Trust and control
+
+The default endpoint is `127.0.0.1:8765/mcp`. Only one agent controls the desktop at a time. Observe-only clients can still see screenshots and may forward content to a model provider. Start with synthetic data, limit scope and protect pairing tokens.
+
+[Source](Sources) · [Tests](Tests) · [Clients](Integrations) · [Scripts](Scripts) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
