@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CUA Fixture</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: -apple-system, "Helvetica Neue", sans-serif; margin: 0; padding: 24px 28px;
+         background: #f7f7fa; color: #1c1c1e; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.hint { color: #5b5b60; margin: 0 0 18px; font-size: 13px; }
+  .row { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  input[type="text"] { font-size: 16px; padding: 8px 10px; width: 320px; border: 1px solid #b9b9c0;
+                       border-radius: 6px; background: #fff; }
+  button { font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 1px solid #0a84ff;
+           background: #0a84ff; color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: #0a84ff; }
+  #status { font-size: 16px; font-weight: 600; }
+  #list { height: 300px; overflow-y: auto; border: 1px solid #d5d5dc; border-radius: 8px;
+          background: #fff; padding: 6px 0; }
+  #list li { padding: 7px 14px; font-size: 14px; border-bottom: 1px solid #f0f0f4; }
+  #list li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+  <h1 id="title">CUA Fixture</h1>
+  <p class="hint">固定的自动化测试页面：输入框、计数器、可滚动列表。窗口尺寸固定，供 Computer Use 反复验证。</p>
+
+  <div class="row">
+    <input id="field" type="text" placeholder="在此输入文字" aria-label="输入框">
+    <button id="clear" class="secondary" type="button">清空</button>
+  </div>
+
+  <div class="row">
+    <button id="inc" type="button">点击计数</button>
+    <span id="status" aria-live="polite">count: 0</span>
+  </div>
+
+  <ul id="list"></ul>
+
+<script>
+  const list = document.getElementById('list');
+  for (let index = 1; index <= 80; index += 1) {
+    const item = document.createElement('li');
+    item.textContent = `列表项 ${String(index).padStart(2, '0')} · 固定内容用于滚动验证`;
+    list.appendChild(item);
+  }
+  let count = 0;
+  document.getElementById('inc').addEventListener('click', () => {
+    count += 1;
+    document.getElementById('status').textContent = `count: ${count}`;
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    document.getElementById('field').value = '';
+  });
+</script>
+</body>
+</html>

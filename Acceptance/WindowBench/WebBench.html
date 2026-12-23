@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Web Bench</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>*{box-sizing:border-box}body{background:#f6f7f5;color:#14271e;font:16px system-ui;margin:32px}
+h1{font-size:26px;line-height:32px;margin:0 0 24px} button,input {border:1px solid #d2dad7;border-radius:9px; font:16px system-ui;height:42px;padding:0 15px}
+button{background:#145941;color:white;border:0;margin-right:12px;width:125px}input{width:380px}canvas{display:block;background:#d6e8db;margin:18px 0;border-radius:10px} output{display:block;max-width:526px;overflow-wrap:anywhere;font:14px/1.5 monospace}</style>
+<h1>Web Bench</h1><button id="test">Count +1</button><input id="edit" placeholder="Text input" aria-label="Web text">
+<canvas id="area" width="524" height="154"></canvas><output id="out"></output>
+<script>
+let state={count:0,inputs:0,hits:0,right:0,drag:0,scroll:0}, down;
+let area=document.querySelector('canvas'), ctx=area.getContext('2d');
+function record(){state.value=edit.value;out.textContent=JSON.stringify(state);window.webkit?.messageHandlers?.check?.postMessage(state)}
+test.onclick=()=>{state.count++;record()}; edit.oninput=()=>{state.inputs++;record()};
+area.onmousedown=e=>{if(e.button!=0)return;down=e.offsetX;state.hits++;state.x=e.offsetX;state.y=e.offsetY;state.meta=e.metaKey;ctx.fillStyle='#145941';ctx.fillRect(e.offsetX-4,e.offsetY-4,8,8);record()};
+area.onmouseup=e=>{if(down!=null&&Math.abs(down-e.offsetX)>10){state.drag++;record()}down=null};
+area.oncontextmenu=e=>{state.right++;e.preventDefault();record()};area.onwheel=e=>{state.scroll++;record()};record()
+</script></html>

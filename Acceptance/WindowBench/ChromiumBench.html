@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Isolated browser test</title>
+<style>
+*{box-sizing:border-box}body{padding:28px;margin:0;background:#f6f8fa;color:#17362a;font:16px system-ui}
+h1{font-size:24px;margin:0 0 16px}button,input{height:42px;padding:0 14px;border-radius:7px;border:1px solid #c0c8ca;font:16px system-ui}
+button{background:#195343;color:white;margin-right:12px}input{width:315px}
+canvas{display:block;margin:18px 0;background:#4c63ca}output{font:13px monospace}
+</style>
+<h1>Computer Use · Browser Bench</h1>
+<button id="add">Bench +1</button><input id="edit" aria-label="Bench field" placeholder="Bench field">
+<canvas width="454" height="146" id="pad"></canvas><output id="out"></output>
+<script>
+const nameTag='CUATest'+location.hash.slice(1);
+const state={press:0,edited:0,hits:0,x:0,y:0,drag:0,right:0,scroll:0,meta:0,events:0};
+let start;
+function update(){
+  state.edited=Number(edit.value==='后台 42 🧭');
+  document.title=nameTag+':'+Object.values(state).join('_')+':end';
+  out.textContent='Count '+state.press+' · Input '+state.edited+' · Canvas '+state.hits+' · Drag '+state.drag+' · Right '+state.right+' · Scroll '+state.scroll;
+}
+add.onclick=e=>{state.press++;update()};
+edit.oninput=()=>{state.events++;update()};
+pad.onmousedown=e=>{if(e.button!==0)return;start=e.offsetX;state.hits++;state.x=e.offsetX;state.y=e.offsetY;state.meta+=Number(e.metaKey);update()};
+pad.onmouseup=e=>{if(start!=null&&Math.abs(e.offsetX-start)>25)state.drag++;start=null;update()};
+pad.oncontextmenu=e=>{e.preventDefault();state.right++;update()};
+pad.onwheel=e=>{state.scroll++;update()};
+update();setInterval(update,125);
+</script></html>

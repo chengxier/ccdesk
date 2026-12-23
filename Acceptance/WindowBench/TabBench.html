@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Tab Bench</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:44px 56px 1100px;font:34px/1.4 system-ui;background:#f8f7f4;color:#1e2130}
+nav,section,footer{display:flex;align-items:center;justify-content:space-between} nav{font-size:28px;color:#66687b}
+section{margin:38px 0 42px;background:var(--accent);color:white;height:336px;border-radius:32px;padding:50px 64px}
+h1{font-size:78px;margin:0;font-weight:600;letter-spacing:-3px}section b{font-size:200px;letter-spacing:-7px}
+input,button{font:42px/1.3 system-ui;height:103px;padding:18px 30px;border-radius:20px}button{background:#252738;color:white;border:0;width:380px;cursor:pointer}input{width:672px;border:2px solid #e9e8ed}input:focus{outline:4px solid var(--accent)}output{display:block;margin:32px 0;font-size:35px}
+aside{margin-top:340px}small{display:block;color:#656882;margin-top:36px}a{color:var(--accent)}
+</style>
+<nav><strong>Computer Use　/　WebKit</strong><span id="session">Tab Bench</span></nav>
+<section><div><h1 id="label"></h1><span id="counter"></span></div><b id="value"></b></section>
+<footer><button id="plus">Count +1</button><input id="field" placeholder="Input" aria-label="Bench input" autocomplete="off"></footer>
+<output id="echo"></output>
+<aside><a href="/B">Next tab</a> <small>Scroll destination</small><input type="password" value="hidden-fixture-value" aria-label="Protected">
+<button disabled>Disabled</button></aside>
+<div style="margin-top:100px">
+<select aria-label="Priority"><option value="normal">Normal</option><option value="high">High</option><option disabled>Locked</option><option>Same</option><option>Same</option></select>
+<label><input style="width:36px;height:36px" type="checkbox" aria-label="Flag">Flag</label>
+<input type="radio" aria-label="Option" style="width:30px;height:30px">
+<div contenteditable="true" aria-label="Notes">Notes</div>
+<div id="island"></div><button aria-disabled="true">Blocked</button>
+<div style="overflow:auto;height:120px"><button id="nested">Inside</button><div style="height:820px"></div></div>
+<div id="activity">Events</div></div>
+<script>
+const tab=location.pathname.slice(1)||'A',i='ABCDE'.indexOf(tab), colors=['#5862dc','#137e76','#bf5d21','#ad436b','#683eae']
+document.documentElement.style.setProperty('--accent',colors[Math.max(0,i)])
+document.title='Tab '+tab
+label.textContent='Tab '+tab
+session.textContent='0'+(i+1)+'　/　05'
+let count=0
+function show(){value.textContent=String(count).padStart(2,'0');counter.textContent='Count '+count;echo.textContent=field.value||'Ready'}
+plus.onclick=()=>{count++;show()}
+field.oninput=show
+const dropdown=document.querySelector('select'),flag=document.querySelector('[type=checkbox]');
+let changes=0,flags=0;
+function changed(){activity.textContent='Priority '+dropdown.value+' changes '+changes+' flags '+flags}
+dropdown.onchange=()=>{changes++;changed()};flag.onchange=()=>{flags++;changed()}
+const root=island.attachShadow({mode:'open'});
+root.innerHTML='<button>Shadow button</button>';
+root.firstChild.onclick=()=>activity.textContent='Shadow clicked';
+root.firstChild.onmouseenter=()=>activity.textContent='Hover observed';
+nested.parentNode.onscroll=()=>activity.textContent='Panel '+nested.parentNode.scrollTop;
+field.placeholder='Input '+tab
+show()
+</script></html>

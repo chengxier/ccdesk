@@ -1,0 +1,305 @@
+{
+  "software": {
+    "version": "0.6.0",
+    "build": 17,
+    "sha256": "5447275847ed0ec8a7d764413302aea70df7949b069373f7e157beadb3f179aa",
+    "macOS": "27.4"
+  },
+  "summary": {
+    "hermes": {
+      "first_change_s": {
+        "before": 17.059,
+        "median": 9.598,
+        "range": [
+          5.19,
+          10.144
+        ],
+        "reduction_pct": 43.7
+      },
+      "end_s": {
+        "before": 23.051,
+        "median": 12.446,
+        "range": [
+          8.524,
+          21.075
+        ],
+        "reduction_pct": 46.0
+      },
+      "mcp_count": {
+        "before": 4,
+        "median": 1,
+        "range": [
+          1,
+          1
+        ],
+        "reduction_pct": 75.0
+      }
+    },
+    "claude": {
+      "first_change_s": {
+        "before": 23.979,
+        "median": 14.787,
+        "range": [
+          11.752,
+          15.258
+        ],
+        "reduction_pct": 38.3
+      },
+      "end_s": {
+        "before": 33.397,
+        "median": 19.344,
+        "range": [
+          17.477,
+          19.762
+        ],
+        "reduction_pct": 42.1
+      },
+      "mcp_count": {
+        "before": 6,
+        "median": 1,
+        "range": [
+          1,
+          2
+        ],
+        "reduction_pct": 83.3
+      }
+    }
+  },
+  "runs": {
+    "hermes": {
+      "baseline": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 17.059,
+        "end_s": 23.051,
+        "mcp_count": 4,
+        "fixture": [
+          [
+            0.001,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            17.059,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testA": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 9.598,
+        "end_s": 12.446,
+        "mcp_count": 1,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            9.598,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testB": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 10.144,
+        "end_s": 21.075,
+        "mcp_count": 1,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            10.144,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testC": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 5.19,
+        "end_s": 8.524,
+        "mcp_count": 1,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            5.19,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "claude": {
+      "baseline": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 23.979,
+        "end_s": 33.397,
+        "mcp_count": 6,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            23.979,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testA": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 15.258,
+        "end_s": 19.762,
+        "mcp_count": 1,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            15.258,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testB": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 14.787,
+        "end_s": 17.477,
+        "mcp_count": 2,
+        "fixture": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            14.787,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "testC": {
+        "model": "deepseek-v4.1-flash",
+        "first_change_s": 11.752,
+        "end_s": 19.344,
+        "mcp_count": 1,
+        "fixture": [
+          [
+            0.001,
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            11.752,
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "antigravity": {
+    "calls": 1,
+    "completed": 7,
+    "ok": true,
+    "state": "closed",
+    "observed_change_s": 12.762
+  }
+}
