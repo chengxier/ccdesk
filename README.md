@@ -4,6 +4,12 @@
 
 # What if your agent only needed one window?
 
+> **Maintainer assessment · December 23, 2026**
+>
+> On macOS, we think VelaDesk rivals **ChatGPT’s Computer Use** for switching windows, working in the background and handing control back to you. On balance, we rate it ahead of most vendors’ offerings for usability, speed and targeting precision.
+>
+> We haven’t tested those products head to head under identical conditions. Our [published measurements](docs/benchmarks/README.md) compare two VelaDesk versions only.
+
 You are halfway through a paragraph. In another window, an agent checks a form, presses a button and reads back the result. Your insertion point stays where you left it. You finish the sentence.
 
 **VelaDesk** connects MCP clients to individual windows on your Mac. Live previews show where the agent is working. A virtual pointer shows what it is doing. Click the front card when you want to take over.
@@ -40,7 +46,7 @@ Five of the first six trials took a single computer tool call. Antigravity ran a
 
 Timing starts at CLI launch and includes model response and tool discovery. Each client had one baseline run and three new trials on the same Mac. Median computer calls fell to one from four in Hermes and six in Claude Code. Model, network and application behavior affect the wait.
 
-Our goal is to outperform the vast majority of computer-use projects on experience, speed and precision. These measurements compare two VelaDesk builds. Try the same task on your machine.
+Try the same task on your Mac. Record the time to the first visible change and the final counter in each window.
 
 [Method](docs/benchmarks/README.md) · [Per-run measurements](docs/benchmarks/0.6.0.json) · [Desktop and web checks](docs/benchmarks/scenarios.json)
 
